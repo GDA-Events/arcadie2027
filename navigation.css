@@ -6,3 +6,7 @@ html { scroll-padding-top: 104px; }
   .topbar nav a { white-space: nowrap; padding: 5px 0; }
   html { scroll-padding-top: 84px; }
 }
+@media (min-width: 701px) {
+  .investment.four-columns .ledger-head,
+  .investment.four-columns .ledger-row { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+}

@@ -8,6 +8,7 @@
   function amount(text) {
     const matches = text.match(/(?:€|EUR)\s*\d+(?:[.,\s]\d{3})*(?:[.,]\d{2})?/gi) || [];
     if (matches.length !== 1 || /\b(from|starting|net|excluding|plus)\b|\+|[–—]|\d\s*-\s*\d/i.test(text)) return null;
+    if (/\d/.test(text.replace(matches[0], ''))) return null;
     const value = matches[0].replace(/€|EUR|\s/gi, '').replace(/[.,](?=\d{3}(?:[.,]|$))/g, '').replace(',', '.');
     return Number(value);
   }
@@ -25,7 +26,7 @@
       const line = el.textContent;
       return /(?:additional|extra) seated|additional dinner guest/i.test(line)
         && /per (?:additional |extra |seated )*(?:guest|person|seat)|each|\/\s*(?:guest|person|seat)|per head/i.test(line)
-        && !/standing|minimum|maximum|up to|tier|flat fee/i.test(line);
+        && !/standing|minimum|maximum|up to|tier|flat fee|per table/i.test(line);
     })
       .map(el => amount(el.textContent)).filter(n => n !== null));
     const rate = rates.size === 1 ? [...rates][0] : null;

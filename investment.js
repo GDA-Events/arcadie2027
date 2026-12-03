@@ -21,7 +21,12 @@
     });
     const base = amount(row.querySelector(':scope > strong')?.textContent || '');
     const lines = venue ? [...venue.querySelectorAll('.quote-stack > div, li, p')] : [];
-    const rates = new Set(lines.filter(el => /additional seated|extra seated|additional (?:dinner )?guest/i.test(el.textContent))
+    const rates = new Set(lines.filter(el => {
+      const line = el.textContent;
+      return /(?:additional|extra) seated|additional dinner guest/i.test(line)
+        && /per (?:additional |extra |seated )*(?:guest|person|seat)|each|\/\s*(?:guest|person|seat)|per head/i.test(line)
+        && !/standing|minimum|maximum|up to|tier|flat fee/i.test(line);
+    })
       .map(el => amount(el.textContent)).filter(n => n !== null));
     const rate = rates.size === 1 ? [...rates][0] : null;
     const form = document.createElement('fieldset');

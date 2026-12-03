@@ -1,7 +1,7 @@
 (() => {
   const bar = document.querySelector('.topbar');
   const nav = bar?.querySelector('nav');
-  for (const file of ['galleries.js', 'venues.js']) {
+  for (const file of ['galleries.js', 'venues.js', 'investment.js']) {
     const script = document.createElement('script');
     script.src = './' + file;
     document.body.append(script);

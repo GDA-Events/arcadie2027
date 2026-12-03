@@ -24,7 +24,7 @@
   // Anchor the menu to the viewport even where the cover clips its children.
   document.body.prepend(bar);
   const about = document.createElement('a');
-  about.href = './about.html';
+  about.href = 'https://gda-eventstudio.it/en/about';
   about.target = '_blank';
   about.rel = 'noopener';
   about.textContent = 'About GDA';

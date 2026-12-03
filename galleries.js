@@ -16,12 +16,24 @@
     const venue = gallery.closest('.venue');
     const name = venue.querySelector('h2,h3')?.textContent.trim() || 'Venue';
     const photos = new Map();
-    const addPhoto = (url, alt) => {
-      if (!url) return;
-      const key = new URL(url, document.baseURI).pathname;
-      if (!photos.has(key)) photos.set(key, {url, alt});
+    const addPhoto = image => {
+      const source = image.currentSrc || image.getAttribute('src');
+      if (!source) return;
+      const url = new URL(source, document.baseURI);
+      if (!['https:', 'http:', 'data:'].includes(url.protocol)) return;
+      const key = new URL(url);
+      for (const size of ['width', 'height', 'w', 'h']) key.searchParams.delete(size);
+      key.hash = '';
+      if (!photos.has(key.href)) photos.set(key.href, {url: url.href, alt: image.alt});
     };
-    venue.querySelectorAll('.venue-splash img,.gallery img').forEach(image => addPhoto(image.src, image.alt));
+    venue.querySelectorAll('img').forEach(addPhoto);
+    if (venue.id) {
+      document.querySelectorAll('.selection-card[href^="#"]').forEach(card => {
+        if (card.getAttribute('href') === '#' + venue.id) {
+          card.querySelectorAll('img').forEach(addPhoto);
+        }
+      });
+    }
     if (!photos.size) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'gallery-dialog';
